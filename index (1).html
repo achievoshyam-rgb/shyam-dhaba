@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shyam Dhaba</title>
+<meta name="claude:search" content="Shyam Dhaba ka shudh veg menu aur table order page. Items chun kar total dekhein aur WhatsApp par order bhejein.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--ink:#17251c;--line:#d5ded7;--main:#14603a;--hi:#f2b705;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#132019;--ink:#eef5ef;--line:#304238;--main:#2e8b5a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#132019;--ink:#eef5ef;--line:#304238;--main:#2e8b5a;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:0 16px 130px}
+header{background:var(--main);color:#fff;margin:0 -16px;padding:20px 16px;border-bottom:6px solid var(--hi)}
+h1{margin:0;font-size:2rem}header a{color:#fff}
+h2{font-size:1.15rem;margin:24px 0 4px}
+main a{color:var(--main)}header a{color:#fff}
+.b{display:inline-block;border:1px solid var(--main);border-radius:6px;padding:8px 14px;text-decoration:none;margin-right:6px}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1}.row output{width:24px;text-align:center}
+button,select{font:inherit;min-height:40px;min-width:40px;border:1px solid var(--main);border-radius:6px;background:var(--bg);color:var(--ink)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--main);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+footer a{display:block;text-align:center;background:var(--main);color:#fff;padding:12px;border-radius:6px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Shyam Dhaba</h1>Shudh veg khana · <a href="tel:+918423695018">Call karein</a></header>
+<p>Dal, paneer, tandoori roti, thali aur garam chai. Table par baithkar yahin se order karein.</p>
+<p><a class="b" href="#" data-go="menu">Menu dekhein</a> <a class="b" href="#" data-go="contact">Sampark</a> <a class="b" href="#" data-go="feedback">Feedback</a></p>
+<h2 id="menu">Menu</h2>
+<p><label>Aapki table: <select id="t"><option value="">Chunein</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></p>
+<p><label>Aapka naam: <input id="c" autocomplete="name" style="font:inherit;min-height:40px;max-width:100%"></label></p>
+<p><label>Mobile number (optional): <input id="ph" type="tel" autocomplete="tel" style="font:inherit;min-height:40px;max-width:100%"></label></p>
+<div id="m"></div>
+<h2 id="feedback">Feedback</h2>
+<p><label>Rating: <select id="fr"><option value="">Chunein</option><option>5 - Bahut achha</option><option>4 - Achha</option><option>3 - Theek</option><option>2 - Kharab</option><option>1 - Bahut kharab</option></select></label></p>
+<p><textarea id="ft" rows="3" aria-label="Aapka feedback" placeholder="Khana aur service kaisi lagi?" style="font:inherit;width:100%"></textarea></p>
+<p><a class="b" id="fs" href="#" target="_blank" rel="noopener">WhatsApp par feedback bhejein</a> <span id="fe" role="status"></span></p>
+<h2 id="contact">Sampark</h2>
+<p>Phone: <a href="tel:+918423695018">8423695018</a><br><a href="https://wa.me/918423695018" target="_blank" rel="noopener">WhatsApp par baat karein</a></p>
+</main>
+<footer><div id="s">Total: ₹0</div><a id="go" target="_blank" rel="noopener" href="#">WhatsApp par order bhejein</a></footer>
+<script>
+const menu={"Sabzi":[["Dal Tadka",90],["Dal Makhani",130],["Aloo Gobhi",90],["Mix Veg",110],["Matar Paneer",150],["Shahi Paneer",170]],"Roti aur Chawal":[["Tandoori Roti",10],["Butter Naan",35],["Jeera Rice",80],["Veg Pulao",100]],"Thali aur Nashta":[["Veg Thali",120],["Special Thali",180],["Aloo Paratha",40],["Paneer Paratha",60]],"Drinks":[["Chai",15],["Lassi",40],["Chaas",25]]};
+const q={},m=document.getElementById("m"),t=document.getElementById("t"),s=document.getElementById("s"),go=document.getElementById("go");
+for(const [c,items] of Object.entries(menu)){
+ m.insertAdjacentHTML("beforeend","<h2>"+c+"</h2>");
+ for(const [n,p] of items){
+  const r=document.createElement("div");r.className="row";
+  r.innerHTML=`<span>${n} · ₹${p}</span><button aria-label="${n} kam karein">−</button><output>0</output><button aria-label="${n} jodein">+</button>`;
+  const [a,b]=r.querySelectorAll("button"),o=r.querySelector("output");
+  const set=d=>{const v=Math.max(0,(q[n]?.[0]||0)+d);q[n]=[v,p];o.value=v;update()};
+  a.onclick=()=>set(-1);b.onclick=()=>set(1);m.append(r);
+ }
+}
+function update(){
+ let sum=0,l=[];
+ for(const [n,[v,p]] of Object.entries(q))if(v){sum+=v*p;l.push(`${v} x ${n} = ₹${v*p}`)}
+ s.textContent="Total: ₹"+sum+(t.value?" · Table "+t.value:"");
+ go.href="https://wa.me/918423695018?text="+encodeURIComponent(`Shyam Dhaba order\nNaam: ${document.getElementById("c").value.trim()}${document.getElementById("ph").value.trim()?"\nMobile: "+document.getElementById("ph").value.trim():""}\nTable ${t.value}\n${l.join("\n")}\nTotal: ₹${sum}`);
+ go.dataset.ok=sum&&t.value&&document.getElementById("c").value.trim()?"1":"";
+}
+go.onclick=e=>{if(!go.dataset.ok){e.preventDefault();s.textContent="Pehle table, naam aur khana bharein"}};
+t.onchange=update;
+const fs=document.getElementById("fs");
+fs.onclick=e=>{const r=document.getElementById("fr").value,x=document.getElementById("ft").value.trim(),err=document.getElementById("fe");if(!r&&!x){e.preventDefault();err.textContent="Rating ya feedback likhein";return}err.textContent="";fs.href="https://wa.me/918423695018?text="+encodeURIComponent(`Shyam Dhaba feedback\nTable: ${t.value||"-"}\nRating: ${r||"-"}\n${x}`)};
+document.getElementById("c").oninput=update;
+document.getElementById("ph").oninput=update;
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView()});
+function fromHash(){const x=location.hash.match(/^#table-([1-5])$/);if(x)t.value=x[1];update()}
+addEventListener("hashchange",fromHash);fromHash();
+</script>
+</body>
+</html>
